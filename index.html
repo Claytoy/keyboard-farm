@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#c9d892">
+  <link rel="icon" type="image/svg+xml" href="/farm.svg">
+  <title>键盘农场</title>
+</head>
+<body>
+  <main id="mini" aria-label="键盘农场">
+    <div class="rail">
+      <div class="plate">
+        <strong><span data-icon="sprout"></span>键盘农场</strong>
+        <span title="金币"><span data-icon="coin"></span><b id="coins">0</b></span>
+        <span title="成熟作物"><span data-icon="basket"></span><b id="ripe">0</b></span>
+      </div>
+      <div class="controls">
+        <button id="input" type="button" hidden aria-pressed="false" title="设置在其他应用打字时的浇水行为">仅窗口</button>
+        <button id="layout" type="button" title="切换键盘布局">65%</button>
+        <button id="options" type="button" aria-label="键盘设置" aria-controls="settings" aria-expanded="false" title="键盘设置">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <button id="keyboard" type="button" aria-label="展开键盘农场" aria-haspopup="dialog">
+      <canvas id="garden" aria-hidden="true"></canvas>
+    </button>
+    <p id="notice" role="status" hidden></p>
+    <div id="settings" role="group" aria-label="键盘设置" hidden>
+      <button type="button" data-command="open">展开农场</button>
+      <button type="button" data-command="size" data-desktop>键盘大小 · 标准</button>
+      <button type="button" data-command="pin" data-desktop>取消置顶</button>
+      <button type="button" data-command="quit" data-desktop>保存并退出</button>
+      <button type="button" data-command="layout" data-web>切换布局</button>
+      <button type="button" data-command="close">返回键盘</button>
+    </div>
+  </main>
+  <dialog id="consent" aria-label="开启后台浇水">
+    <form method="dialog">
+      <strong>在其他应用打字时也浇水？</strong>
+      <p>敲键种植，点击降雨。存档会记录各键次数和地块进度。密码框识别可能漏判，输入敏感内容前请关闭。</p>
+      <div>
+        <button value="cancel" autofocus>仅本窗口</button>
+        <button value="enable">本次开启</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

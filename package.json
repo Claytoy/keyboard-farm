@@ -1,0 +1,30 @@
+{
+  "name": "keyboard-farm",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Keyboard Farm · A miniature keyboard garden for the desktop and browser",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test scripts/*.test.mjs",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "test:ui": "npm run build && node scripts/keyboard.ui.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "@tauri-apps/api": "^2.2.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@tauri-apps/cli": "^2.2.7",
+    "esbuild": "^0.25.12",
+    "playwright-core": "1.62.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+*.local
+.env*
+!.env.example
+*.exe
+*.msi
+*.zip
+.DS_Store
+Thumbs.db
+src/assets/farm/farmer/farmer.local.png

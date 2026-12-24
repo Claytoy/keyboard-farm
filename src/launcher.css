@@ -1,0 +1,153 @@
+:root {
+  font: 16px/1.4 "Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;
+  color: #4d3924;
+  --key-edge: #775132;
+  --key-wood: #e9c690;
+  --key-paper: #fff2d1;
+  --key-moss: #476928;
+  --key-light: #ffee9b;
+  user-select: none;
+  -webkit-user-select: none;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { display: grid; place-items: center; }
+html.web body {
+  background: url("./assets/farm/background/topdown-base.webp") center / cover, #c9d892;
+}
+html.web body::before, html.web body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  width: clamp(100px, 23vw, 320px);
+  aspect-ratio: 1;
+  opacity: .87;
+  background: url("./assets/farm/ui/daisies.webp") center / contain no-repeat;
+  left: -4vw;
+  bottom: -6vw;
+  transform: rotate(22deg);
+}
+html.web body::after {
+  background-image: url("./assets/farm/ui/ivy.webp");
+  inset: -6vw -3vw auto auto;
+  transform: rotate(196deg);
+}
+html.web [data-desktop], html.desktop [data-web], [hidden] { display: none !important; }
+#mini {
+  position: relative;
+  width: min(94vw, 165vh, 860px);
+  z-index: 1;
+  touch-action: none;
+  container-type: inline-size;
+}
+.desktop #mini { width: 100vw; }
+.desktop.expanded #mini { visibility: hidden; }
+#mini button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  border: none;
+  padding: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#mini button:focus-visible { outline: 3px solid #295e51; outline-offset: 1px; }
+#mini .rail {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0 4.4% -2.3%;
+  font-size: clamp(11px, 2.5cqw, 17px);
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.plate, .controls, #settings, #notice {
+  background: var(--key-paper);
+  border: max(1px, .31cqw) solid var(--key-edge);
+  box-shadow: 0 max(2px, .44cqw) 0 #a17144, inset 0 -2px #ecd2a3;
+  border-radius: .85em;
+}
+.plate, .controls { min-height: 2.34em; display: flex; align-items: center; font-weight: 700; }
+.plate { gap: .9em; font-variant-numeric: tabular-nums; padding: 0 .8em; }
+.plate > *, .plate [data-icon] { display: inline-flex; align-items: center; gap: .3em; }
+.plate strong { color: #3e5825; }
+.plate svg { width: 1.37em; height: 1.37em; }
+.controls { pointer-events: auto; overflow: hidden; }
+#mini .controls button { padding: .33em .64em; min-height: 2.12em; display: grid; place-items: center; }
+#mini .controls button + button { box-shadow: -1px 0 #dcc394; }
+#mini .controls button:hover, #mini #settings button:hover { background: #fae0aa; }
+#mini .controls #input[aria-pressed="true"] { color: #faffdf; background: var(--key-moss); }
+#mini #keyboard { display: block; width: 100%; border-radius: 2cqw; touch-action: none; }
+#garden {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 314 / 103;
+  filter: drop-shadow(0 .48cqw .24cqw #53411e52);
+}
+#settings {
+  font-size: clamp(12px, 2.6cqw, 16px);
+  position: absolute;
+  right: 4%;
+  top: 3%;
+  z-index: 3;
+  overflow: auto;
+  max-height: min(94%, 92vh);
+  padding: .28em;
+}
+#mini #settings button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: .38em .86em;
+  border-radius: .55em;
+}
+#notice {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  padding: .36em .9em;
+  font-size: clamp(11px, 2.65cqw, 16px);
+  pointer-events: none;
+}
+#consent {
+  width: min(94vw, 480px);
+  max-height: 95vh;
+  padding: 10px 15px;
+  border: 2px solid var(--key-edge);
+  border-radius: 14px;
+  color: inherit;
+  font: 13px/1.4 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+  background: var(--key-paper);
+}
+#consent::backdrop { background: #23332288; }
+#consent p { margin: 5px 0 8px; }
+#consent div { display: flex; justify-content: end; gap: 10px; }
+#consent button {
+  padding: 4px 13px;
+  font: inherit;
+  color: inherit;
+  background: #fff8e1;
+  border: 1px solid var(--key-edge);
+  border-radius: 7px;
+  cursor: pointer;
+}
+#consent button[value=enable] { color: white; background: var(--key-moss); }
+@container (max-width: 438px) {
+  .plate { gap: .55em; padding: 0 .5em; }
+  #mini .controls button { padding-inline: .53em; }
+}
+@container (max-width: 345px) {
+  .plate > strong { font-size: 0; }
+  .plate { gap: .36em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #keyboard { transition: transform .14s ease; }
+  #keyboard:active { transform: translateY(1px); }
+}
